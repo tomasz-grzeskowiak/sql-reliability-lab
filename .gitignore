@@ -1,0 +1,9 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+out/
+
+# copied from results/ when the site is built, not committed
+site/data/

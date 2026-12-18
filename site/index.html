@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Server Reliability Lab</title>
+<meta name="description" content="A SQL Server that is broken on purpose every night, recovered automatically, and measured: how long was it down, and what was lost?">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23257de0'/%3E%3Cpath d='M5 17h6l3-8 4 15 3-7h6' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light;
+    --bg: #f6f6f4; --surface: #ffffff; --text: #191919; --text-2: #666666; --line: #e4e4e0; --soft: #f1f1ee;
+    --series: #257de0; --lost: #f47230; --good: #0aac23; --good-text: #006c10; --bad: #dc3c3d; --bad-text: #b32425; --link: #1b64be;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      color-scheme: dark;
+      --bg: #111111; --surface: #191919; --text: #efefef; --text-2: #a3a3a3; --line: #2e2e2e; --soft: #232323;
+      --series: #338ced; --lost: #e76624; --good-text: #3fcf57; --bad-text: #f08a8a; --link: #6aabf1;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 1040px; margin: 0 auto; padding: 32px 16px 56px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 8px; letter-spacing: -.01em; }
+  h2 { font-size: 20px; margin: 40px 0 4px; }
+  h3 { font-size: 17px; margin: 0; }
+  p { margin: 0 0 10px; max-width: 70ch; }
+  a { color: var(--link); }
+  .muted { color: var(--text-2); }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px; }
+  .verdict { margin: 24px 0 0; display: flex; gap: 14px; align-items: center; }
+  .verdict strong { display: block; font-size: 20px; line-height: 1.3; }
+  .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+  .head { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; margin-bottom: 4px; }
+  .state { font-size: 14px; white-space: nowrap; color: var(--good-text); }
+  .state.bad { color: var(--bad-text); }
+  .what { min-height: 3.1em; }
+  .figures { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 12px 0 8px; }
+  .figures b { display: block; font-size: 26px; line-height: 1.2; font-weight: 600; }
+  .figures span { font-size: 14px; color: var(--text-2); }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  svg text { fill: var(--text-2); font-size: 12px; }
+  .bar { fill: var(--series); }
+  .bar.lost, .key { fill: var(--lost); background: var(--lost); }
+  .key { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+  .legend { font-size: 14px; color: var(--text-2); margin: 4px 0 0; }
+  .hit { fill: transparent; }
+  .hit:hover, .hit:focus { fill: var(--text); fill-opacity: .07; outline: none; }
+  .base { stroke: var(--line); }
+  .fail { stroke: var(--text-2); stroke-width: 1.5; stroke-dasharray: 6 4; }
+  details { margin-top: 12px; border-top: 1px solid var(--line); padding-top: 10px; font-size: 15px; }
+  summary { cursor: pointer; color: var(--link); }
+  table { border-collapse: collapse; width: 100%; font-size: 15px; }
+  td, th { text-align: left; padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; font-weight: 400; }
+  th { color: var(--text-2); font-size: 14px; }
+  .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  ul.checks { list-style: none; margin: 8px 0 0; padding: 0; }
+  ul.checks li { padding: 3px 0 3px 24px; position: relative; }
+  ul.checks li svg { position: absolute; left: 0; top: 7px; width: 16px; }
+  .scroll { overflow-x: auto; }
+  #tip { position: fixed; pointer-events: none; background: var(--text); color: var(--bg); font-size: 13px; padding: 5px 9px; border-radius: 6px; opacity: 0; z-index: 5; }
+  footer { margin-top: 40px; font-size: 15px; color: var(--text-2); }
+  @media (max-width: 760px) { .grid { grid-template-columns: minmax(0, 1fr); } .what { min-height: 0; } h1 { font-size: 26px; } svg.chart text { font-size: 17px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>SQL Server Reliability Lab</h1>
+  <p>A small web shop runs on SQL Server and takes orders all the time. Then something terrible happens to it, on purpose. The lab repairs the damage without help and answers two questions: how long could nobody order, and which orders are gone?</p>
+  <div id="verdict" class="card verdict" role="status">Loading the latest results…</div>
+
+  <h2>Four ways to break it</h2>
+  <p class="muted">Each chart shows the orders the shop confirmed, half a second per bar. The dashed line is the moment of the failure, and the bars end where the drill ends.</p>
+  <div id="drills" class="grid"></div>
+
+  <h2>Would the backups restore?</h2>
+  <p class="muted">A backup nobody has restored is only a hope. This test restores one on a second server and compares the content.</p>
+  <div id="backup" class="card" style="margin-top:16px"></div>
+
+  <section id="history" hidden>
+    <h2>Earlier runs</h2>
+    <p class="muted">Time without orders in each drill, newest run first.</p>
+    <div class="card scroll"><table id="runs"></table></div>
+  </section>
+
+  <h2>What the numbers mean</h2>
+  <p>The client that places the orders writes down every order the shop confirmed. After the recovery, that list is compared with the database, so a lost order is counted and not estimated. The time without orders is also measured by the client: the longest gap between two confirmed orders.</p>
+  <p>The database is small (700,500 rows at the start), the log is backed up every 6 seconds and a script reacts at once. In a real company the database is larger, log backups are minutes apart and a person has to wake up first. The method carries over; the seconds do not.</p>
+
+  <footer>Built by <a href="https://tomasz-grzeskowiak.github.io/">Tomasz Grześkowiak</a>. All data is synthetic. <a href="https://github.com/tomasz-grzeskowiak/sql-reliability-lab">Code on GitHub</a>.</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+const TEXT = {
+  "crash": ["The power goes out", "The server is killed in the middle of its work. It has to find its own way back from its transaction log."],
+  "dropped-table": ["Somebody deletes a table", "DROP TABLE in the wrong window. The lab finds the exact moment in the log and restores to just before it."],
+  "corrupt-page": ["The disk damages some data", "64 random bytes land in the largest table. Only the damaged 8 KB page is restored, and the shop stays open."],
+  "lost-server": ["The whole server is lost", "Server and disks are gone. A spare server rebuilds the shop from the backup files alone."],
+};
+const FROM = -6;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const icon = ok => ok
+  ? `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--good)"/><path d="M4.5 8.2l2.4 2.4 4.6-5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  : `<svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--bad)"/><path d="M5.2 5.2l5.6 5.6M10.8 5.2l-5.6 5.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>`;
+const seconds = s => `${s.toFixed(1)} s`;
+const date = iso => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit" });
+
+function chart(drill, top, TO) {
+  const W = 460, H = 130, L = 30, B = 22, T = 18;
+  const x = t => L + (t - FROM) / (TO - FROM) * (W - L), y = n => T + (1 - n / top) * (H - T - B);
+  const step = x(0.5) - x(0), counts = new Map(drill.timeline.map(([t, n, lost]) => [t, [n, lost]]));
+  const end = Math.min(TO, drill.timeline.at(-1)[0] + 0.5);
+  let bars = "", hits = "";
+  for (let t = FROM; t < TO; t += 0.5) {
+    if (!counts.has(t)) continue;   // before the client started or after it stopped
+    const [n, lost] = counts.get(t), w = step - 2, left = x(t) + 1;
+    const column = (value, cls) => { const h = y(0) - y(value), r = Math.min(3, h); return `<path class="bar ${cls}" d="M${left} ${y(0)}v${-(h - r)}q0 ${-r} ${r} ${-r}h${w - 2 * r}q${r} 0 ${r} ${r}v${h - r}z"/>`; };
+    if (n) bars += column(n, lost ? "lost" : "");
+    if (lost && n > lost) bars += column(n - lost, "");
+    const when = t < 0 ? `${-t} s before the failure` : t === 0 ? "right after the failure" : `${t} s after the failure`;
+    hits += `<rect class="hit" x="${x(t)}" y="${T}" width="${step}" height="${H - T - B}" data-tip="${n} orders${lost ? `, ${lost} of them lost` : ""}, ${when}"/>`;
+  }
+  const ticks = Array.from({ length: Math.floor(TO / 5) + 2 }, (_, i) => i * 5 - 5).map(t => `<text x="${x(t)}" y="${H - 5}" text-anchor="middle">${t > 0 ? "+" : t < 0 ? "−" : ""}${Math.abs(t)} s</text>`).join("");
+  return `<svg class="chart" viewBox="0 0 ${W} ${H}" role="img" aria-label="Confirmed orders per half second around the failure. Time without orders: ${seconds(drill.downtime_s)}.">
+    <line class="base" x1="${L}" x2="${x(end)}" y1="${y(0)}" y2="${y(0)}"/><text x="${L - 6}" y="${y(0) + 4}" text-anchor="end">0</text><text x="${L - 6}" y="${y(top) + 4}" text-anchor="end">${top}</text>
+    ${bars}<line class="fail" x1="${x(0)}" x2="${x(0)}" y1="4" y2="${y(0)}"/><text x="${x(0) + 6}" y="12">failure</text>${ticks}${hits}</svg>`;
+}
+
+const checks = list => `<ul class="checks">${list.map(c => `<li>${icon(c.ok)}${esc(c.name)} <span class="muted">(${esc(c.detail)})</span></li>`).join("")}</ul>`;
+const state = ok => `<span class="state${ok ? "" : " bad"}">${ok ? "Passed" : "Failed"}</span>`;
+
+function card(d, top, to) {
+  const [title, what] = TEXT[d.drill];
+  if (d.unfinished) return `<article class="card"><div class="head"><h3>${title}</h3>${state(false)}</div><p class="what muted">${what}</p><p>This drill did not finish, so there is nothing to show.</p></article>`;
+  const lost = d.lost_orders ? `<div><b>${d.lost_orders}</b><span>orders lost, from the last ${d.loss_window_s.toFixed(1)} s</span></div>` : `<div><b>0</b><span>orders lost</span></div>`;
+  return `<article class="card"><div class="head"><h3>${title}</h3>${state(d.ok)}</div>
+    <p class="what muted">${what}</p>
+    <div class="figures"><div><b>${seconds(d.downtime_s)}</b><span>without orders</span></div>${lost}</div>
+    ${chart(d, top, to)}${d.lost_orders ? `<p class="legend"><span class="key"></span>confirmed, but lost with the server</p>` : ""}
+    <details><summary>How it was repaired, and what was checked</summary>
+      <table><tbody>${d.phases.map(p => `<tr><td>${esc(p.name)}</td><td class="num">${p.seconds.toFixed(2)} s</td></tr>`).join("")}</tbody></table>
+      ${checks(d.checks)}</details></article>`;
+}
+
+async function main() {
+  const load = f => fetch(`data/${f}.json`, { cache: "no-cache" }).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+  const [run, history] = await Promise.all([load("latest"), load("history")]);
+  const passed = run.drills.filter(d => d.ok).length;
+  const where = run.url ? `<a href="${esc(run.url)}">${esc(run.where)}</a>` : esc(run.where);
+  const version = run.drills.find(d => d.version)?.version;
+  document.getElementById("verdict").innerHTML = `<span style="width:36px;flex:none">${icon(run.ok)}</span><div><strong>${run.ok ? `All ${run.drills.length} tests passed` : `${passed} of ${run.drills.length} tests passed`}</strong><span class="muted">Last run ${date(run.finished)}, on ${where}${version ? `, SQL Server ${esc(version)}` : ""}</span></div>`;
+
+  const drills = run.drills.filter(d => TEXT[d.drill]);
+  const top = Math.ceil(Math.max(5, ...drills.flatMap(d => (d.timeline || []).map(p => p[1]))) / 5) * 5;
+  const to = Math.max(9, ...drills.map(d => d.timeline ? d.timeline.at(-1)[0] + 0.5 : 0));
+  document.getElementById("drills").innerHTML = drills.map(d => card(d, top, to)).join("");
+
+  const b = run.drills.find(d => d.drill === "backup-test");
+  document.getElementById("backup").innerHTML = b.unfinished
+    ? `<div class="head"><h3>Restore test</h3>${state(false)}</div><p>This test did not finish.</p>`
+    : `<div class="head"><h3>${b.restored_files} files restored in ${b.restore_s.toFixed(1)} s</h3>${state(b.ok)}</div>${checks(b.checks)}`;
+
+  if (history.length > 1) {
+    const names = Object.keys(TEXT);
+    document.getElementById("history").hidden = false;
+    document.getElementById("runs").innerHTML = `<thead><tr><th>Run</th>${names.map(n => `<th class="num">${TEXT[n][0]}</th>`).join("")}<th>Result</th></tr></thead><tbody>${history.slice(-30).reverse().map(h => `<tr><td>${h.url ? `<a href="${esc(h.url)}">${date(h.finished)}</a>` : date(h.finished)}</td>${names.map(n => `<td class="num">${h.drills[n].unfinished ? "–" : seconds(h.drills[n].downtime_s)}</td>`).join("")}<td>${state(h.ok)}</td></tr>`).join("")}</tbody>`;
+  }
+}
+
+const tip = document.getElementById("tip");
+document.addEventListener("pointermove", e => {
+  const text = e.target.dataset?.tip;
+  tip.style.opacity = text ? 1 : 0;
+  if (!text) return;
+  tip.textContent = text;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - tip.offsetWidth - 8) + "px";
+  tip.style.top = e.clientY - 36 + "px";
+});
+main().catch(() => { document.getElementById("verdict").textContent = "The results could not be loaded. Please try again later."; });
+</script>
+</body>
+</html>
