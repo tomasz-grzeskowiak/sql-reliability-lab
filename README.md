@@ -7,7 +7,9 @@
 [![Tests](https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/workflows/tests.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/workflows/tests.yml)
 [![Drills](https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/workflows/drills.yml/badge.svg)](https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/workflows/drills.yml)
 
-![The results page: time without orders and lost orders for each drill](docs/screenshots/results.png)
+![Replay of the latest lost-server drill: orders stop when the server is destroyed and flow again once a script has moved the shop to the spare server](results/lost-server.svg)
+
+*The latest `lost-server` drill that passed, drawn from its measurements. Orange orders were confirmed, but came in after the last log backup.*
 
 ## Why
 
@@ -24,6 +26,8 @@ I worked as a SQL Server DBA, on call for production systems. A backup job that 
 | `backup-test` | Nothing breaks | Restores the backups on the spare server and compares the content. A copy damaged on purpose has to be refused, so the test is known to be able to fail | Every order up to the last backup is there |
 
 The recovery only uses what an operator would have. It is not told which page was damaged, when the table was dropped or which files exist; it has to find out.
+
+**[The runbooks](docs/runbooks.md)** describe the same repairs for a person: what you see, what to decide first, the SQL, and what the drills do not cover.
 
 ## How it is measured
 
@@ -61,7 +65,9 @@ The servers listen on `127.0.0.1` only. `pytest` runs the tests of the restore o
 
 ## Every night on GitHub Actions
 
-[`drills.yml`](.github/workflows/drills.yml) runs the five drills as separate jobs on fresh machines, so they cannot disturb each other. A last job collects the results, commits them to [`results/`](results) and publishes the page. A drill that fails or does not finish is published as failed.
+[`drills.yml`](.github/workflows/drills.yml) runs the five drills as separate jobs on fresh machines, so they cannot disturb each other. A last job collects the results, commits them to [`results/`](results) and publishes the page. A drill that fails or does not finish is published as failed. GitHub starts scheduled jobs when it has room, so a run can begin hours after its planned time.
+
+![The results page: time without orders and lost orders for each drill](docs/screenshots/results.png)
 
 ## What this does not show
 
@@ -78,6 +84,8 @@ sqllab/drills.py        the drills: damage, recovery, measurement
 sqllab/backups.py       taking backups, and working out the restore order
 sqllab/client.py        the client that places orders
 sqllab/measure.py       downtime and loss, from the client's notes
+sqllab/replay.py        the animation at the top of this page
+docs/runbooks.md        the repairs, step by step, for a person
 site/                   the results page
 ```
 

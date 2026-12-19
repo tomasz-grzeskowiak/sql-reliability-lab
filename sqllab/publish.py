@@ -7,6 +7,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 from .config import OBJECTIVES, ROOT
+from .replay import replay
 
 NAMES = [*OBJECTIVES, "backup-test"]
 HISTORY_LENGTH = 180
@@ -56,6 +57,11 @@ def publish(folder: Path) -> dict:
     )
     lines = ",\n".join(json.dumps(line, ensure_ascii=False) for line in history)
     history_file.write_text(f"[\n{lines}\n]\n", encoding="utf-8")
+    moved = results.get("lost-server")
+    if moved and moved["ok"]:  # otherwise the README keeps the last one that worked, with its date
+        (target / "lost-server.svg").write_text(
+            replay(moved, run["finished"]), encoding="utf-8", newline="\n"
+        )
     copy_to_site()
     return run
 
