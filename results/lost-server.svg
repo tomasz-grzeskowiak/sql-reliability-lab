@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Orders stop when the server is destroyed and flow again after 4.6 seconds. 90 confirmed orders are lost.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Orders stop when the server is destroyed and flow again after 2.4 seconds. 107 confirmed orders are lost.">
 <style>
   svg { --bg: #ffffff; --text: #191919; --text-2: #666666; --line: #e4e4e0; --series: #257de0; --lost: #f47230; }
   @media (prefers-color-scheme: dark) {
@@ -36,16 +36,24 @@
   .t2750 { animation: t2750 20s linear infinite }
   @keyframes t3000 { 0%, 30.00% { opacity: 0 } 30.01%, 100% { opacity: 1 } }
   .t3000 { animation: t3000 20s linear infinite }
-  @keyframes t3095 { 0%, 30.95% { opacity: 0 } 30.96%, 100% { opacity: 1 } }
-  .t3095 { animation: t3095 20s linear infinite }
-  @keyframes t3155 { 0%, 31.55% { opacity: 0 } 31.56%, 100% { opacity: 1 } }
-  .t3155 { animation: t3155 20s linear infinite }
+  @keyframes t3010 { 0%, 30.10% { opacity: 0 } 30.11%, 100% { opacity: 1 } }
+  .t3010 { animation: t3010 20s linear infinite }
+  @keyframes t3060 { 0%, 30.60% { opacity: 0 } 30.61%, 100% { opacity: 1 } }
+  .t3060 { animation: t3060 20s linear infinite }
+  @keyframes t3400 { 0%, 34.00% { opacity: 0 } 34.01%, 100% { opacity: 1 } }
+  .t3400 { animation: t3400 20s linear infinite }
+  @keyframes t4115 { 0%, 41.15% { opacity: 0 } 41.16%, 100% { opacity: 1 } }
+  .t4115 { animation: t4115 20s linear infinite }
+  @keyframes t4250 { 0%, 42.50% { opacity: 0 } 42.51%, 100% { opacity: 1 } }
+  .t4250 { animation: t4250 20s linear infinite }
+  @keyframes t4500 { 0%, 45.00% { opacity: 0 } 45.01%, 100% { opacity: 1 } }
+  .t4500 { animation: t4500 20s linear infinite }
+  @keyframes t4750 { 0%, 47.50% { opacity: 0 } 47.51%, 100% { opacity: 1 } }
+  .t4750 { animation: t4750 20s linear infinite }
   @keyframes t500 { 0%, 5.00% { opacity: 0 } 5.01%, 100% { opacity: 1 } }
   .t500 { animation: t500 20s linear infinite }
-  @keyframes t5020 { 0%, 50.20% { opacity: 0 } 50.21%, 100% { opacity: 1 } }
-  .t5020 { animation: t5020 20s linear infinite }
-  @keyframes t5110 { 0%, 51.10% { opacity: 0 } 51.11%, 100% { opacity: 1 } }
-  .t5110 { animation: t5110 20s linear infinite }
+  @keyframes t5000 { 0%, 50.00% { opacity: 0 } 50.01%, 100% { opacity: 1 } }
+  .t5000 { animation: t5000 20s linear infinite }
   @keyframes t5250 { 0%, 52.50% { opacity: 0 } 52.51%, 100% { opacity: 1 } }
   .t5250 { animation: t5250 20s linear infinite }
   @keyframes t5500 { 0%, 55.00% { opacity: 0 } 55.01%, 100% { opacity: 1 } }
@@ -68,20 +76,20 @@
 </style>
 <rect class="card" x=".5" y=".5" width="799" height="449" rx="12"/>
 <text class="title" x="30" y="42">A server and its disks are destroyed. A script moves the shop.</text>
-<text class="muted" x="30" y="68">The lost-server drill of 24 December 2026, in real time</text>
+<text class="muted" x="30" y="68">The lost-server drill of 25 December 2026, in real time</text>
 <text class="muted" x="30" y="104">Orders confirmed, per half second</text>
 <g class="t3000"><line class="fail" x1="347.1" y1="88" x2="347.1" y2="248"/>
 <text x="357.1" y="104">Server destroyed</text></g>
-<rect class="bar t250" x="31.5" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t500" x="57.9" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t750" x="84.4" y="152.2" width="23.5" height="95.8" rx="2"/><rect class="bar t1000" x="110.8" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t1250" x="137.2" y="145.4" width="23.5" height="102.6" rx="2"/><rect class="bar t1500" x="163.6" y="165.9" width="23.5" height="82.1" rx="2"/><rect class="lost t5110" x="163.6" y="179.6" width="23.5" height="68.4" rx="2"/><rect class="bar t1750" x="190.1" y="152.2" width="23.5" height="95.8" rx="2"/><rect class="lost t5110" x="190.1" y="152.2" width="23.5" height="95.8" rx="2"/><rect class="bar t2000" x="216.5" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="lost t5110" x="216.5" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t2250" x="242.9" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="lost t5110" x="242.9" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t2500" x="269.4" y="159.1" width="23.5" height="88.9" rx="2"/><rect class="lost t5110" x="269.4" y="159.1" width="23.5" height="88.9" rx="2"/><rect class="bar t2750" x="295.8" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="lost t5110" x="295.8" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="bar t3000" x="322.2" y="234.3" width="23.5" height="13.7" rx="2"/><rect class="lost t5110" x="322.2" y="234.3" width="23.5" height="13.7" rx="2"/><rect class="bar t5250" x="560.1" y="172.7" width="23.5" height="75.3" rx="2"/><rect class="bar t5500" x="586.5" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t5750" x="612.9" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t6000" x="639.4" y="165.9" width="23.5" height="82.1" rx="2"/><rect class="bar t6250" x="665.8" y="159.1" width="23.5" height="88.9" rx="2"/><rect class="bar t6500" x="692.2" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t6750" x="718.6" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="bar t7000" x="745.1" y="138.5" width="23.5" height="109.5" rx="2"/>
+<rect class="bar t250" x="31.5" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t500" x="57.9" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t750" x="84.4" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t1000" x="110.8" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="bar t1250" x="137.2" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t1500" x="163.6" y="131.7" width="23.5" height="116.3" rx="2"/><rect class="lost t4115" x="163.6" y="241.2" width="23.5" height="6.8" rx="2"/><rect class="bar t1750" x="190.1" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="lost t4115" x="190.1" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t2000" x="216.5" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="lost t4115" x="216.5" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t2250" x="242.9" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="lost t4115" x="242.9" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t2500" x="269.4" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="lost t4115" x="269.4" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t2750" x="295.8" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="lost t4115" x="295.8" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t3000" x="322.2" y="152.2" width="23.5" height="95.8" rx="2"/><rect class="lost t4115" x="322.2" y="152.2" width="23.5" height="95.8" rx="2"/><rect class="bar t4250" x="454.4" y="172.7" width="23.5" height="75.3" rx="2"/><rect class="bar t4500" x="480.8" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t4750" x="507.2" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="bar t5000" x="533.6" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t5250" x="560.1" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t5500" x="586.5" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t5750" x="612.9" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="bar t6000" x="639.4" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t6250" x="665.8" y="124.8" width="23.5" height="123.2" rx="2"/><rect class="bar t6500" x="692.2" y="118.0" width="23.5" height="130.0" rx="2"/><rect class="bar t6750" x="718.6" y="138.5" width="23.5" height="109.5" rx="2"/><rect class="bar t7000" x="745.1" y="118.0" width="23.5" height="130.0" rx="2"/>
 <line class="base" x1="30" y1="248" x2="770" y2="248"/>
 <text class="muted mid" x="135.7" y="270">4 s before</text>
 <text class="muted mid" x="347.1" y="270">0</text>
 <text class="muted mid" x="558.6" y="270">4 s after</text>
 <text class="muted" x="30" y="308">What the script did</text>
-<g class="t3095"><text x="30" y="338">Notice it: the client gets errors</text><text class="end" x="430" y="338">0.0 s</text></g><g class="t3155"><text x="30" y="367">Work out from the files what to restore</text><text class="end" x="430" y="367">0.1 s</text></g><g class="t5020"><text x="30" y="396">Restore on the standby server</text><text class="end" x="430" y="396">3.7 s</text></g><g class="t5110"><text x="30" y="425">Send the client to the standby</text><text class="end" x="430" y="425">0.2 s</text></g>
-<g class="t5110"><text class="big" x="500" y="343">4.6 s</text>
+<g class="t3010"><text x="30" y="338">Notice it: the client gets errors</text><text class="end" x="430" y="338">0.0 s</text></g><g class="t3060"><text x="30" y="367">Work out from the files what to restore</text><text class="end" x="430" y="367">0.1 s</text></g><g class="t3400"><text x="30" y="396">Restore on the standby server</text><text class="end" x="430" y="396">0.7 s</text></g><g class="t4115"><text x="30" y="425">Send the client to the standby</text><text class="end" x="430" y="425">1.4 s</text></g>
+<g class="t4115"><text class="big" x="500" y="343">2.4 s</text>
 <text class="muted" x="500" y="366">without orders</text>
-<text class="big" x="500" y="408">90</text>
+<text class="big" x="500" y="408">107</text>
 <rect class="lost" x="500" y="420" width="11" height="11" rx="2"/>
-<text class="muted" x="518" y="431">orders lost, from the last 3.4 s</text></g>
+<text class="muted" x="518" y="431">orders lost, from the last 3.0 s</text></g>
 </svg>
