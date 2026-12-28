@@ -89,4 +89,8 @@ docs/runbooks.md        the repairs, step by step, for a person
 site/                   the results page
 ```
 
-Built by [Tomasz Grześkowiak](https://tomasz-grzeskowiak.github.io/) with AI-assisted development. All data is synthetic. [MIT licence](LICENSE).
+## Credits
+
+**Author: Tomasz Grześkowiak** · [Portfolio](https://tomasz-grzeskowiak.github.io/) ([this project in my portfolio](https://tomasz-grzeskowiak.github.io/#/project/sql-reliability-lab)) · [LinkedIn](https://www.linkedin.com/in/tomasz-grzeskowiak)<br>Concept, design and code, with AI support in coding.
+
+All data is synthetic. [MIT licence](LICENSE).
