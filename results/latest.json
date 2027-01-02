@@ -1,22 +1,22 @@
 {
- "finished": "2027-01-01T09:57:01+00:00",
+ "finished": "2027-01-02T09:21:53+00:00",
  "ok": true,
  "where": "GitHub Actions",
- "url": "https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/runs/53122158008",
+ "url": "https://github.com/tomasz-grzeskowiak/sql-reliability-lab/actions/runs/53277600051",
  "drills": [
   {
    "drill": "crash",
-   "started": "2027-01-01T09:56:00+00:00",
+   "started": "2027-01-02T09:20:50+00:00",
    "ok": true,
-   "downtime_s": 5.26,
+   "downtime_s": 3.41,
    "lost_orders": 0,
    "loss_window_s": 0.0,
-   "recovery_s": 5.07,
-   "confirmed_orders": 670,
+   "recovery_s": 3.28,
+   "confirmed_orders": 854,
    "phases": [
     {
      "name": "Start the server; it replays its own log",
-     "seconds": 5.07
+     "seconds": 3.28
     }
    ],
    "checks": [
@@ -38,7 +38,7 @@
     {
      "name": "No confirmed order changed its total",
      "ok": true,
-     "detail": "0 of 670 changed"
+     "detail": "0 of 854 changed"
     },
     {
      "name": "No order confirmed after the failure is missing",
@@ -48,43 +48,68 @@
     {
      "name": "Orders flow again within 60 s",
      "ok": true,
-     "detail": "5.3 s"
+     "detail": "3.4 s"
     },
     {
      "name": "No confirmed order is lost",
      "ok": true,
-     "detail": "0 of 670 lost"
+     "detail": "0 of 854 lost"
     }
    ],
    "timeline": [
     [
+     -17.5,
+     3,
+     0
+    ],
+    [
+     -17.0,
+     19,
+     0
+    ],
+    [
+     -16.5,
+     19,
+     0
+    ],
+    [
+     -16.0,
+     18,
+     0
+    ],
+    [
+     -15.5,
+     19,
+     0
+    ],
+    [
      -15.0,
-     15,
+     19,
      0
     ],
     [
      -14.5,
-     18,
+     19,
      0
     ],
     [
      -14.0,
-     18,
+     17,
      0
     ],
     [
      -13.5,
-     15,
+     19,
      0
     ],
     [
      -13.0,
-     18,
+     20,
      0
     ],
     [
      -12.5,
-     18,
+     19,
      0
     ],
     [
@@ -99,7 +124,7 @@
     ],
     [
      -11.0,
-     18,
+     19,
      0
     ],
     [
@@ -109,7 +134,7 @@
     ],
     [
      -10.0,
-     18,
+     19,
      0
     ],
     [
@@ -119,12 +144,12 @@
     ],
     [
      -9.0,
-     17,
+     19,
      0
     ],
     [
      -8.5,
-     18,
+     19,
      0
     ],
     [
@@ -139,7 +164,7 @@
     ],
     [
      -7.0,
-     18,
+     19,
      0
     ],
     [
@@ -149,17 +174,17 @@
     ],
     [
      -6.0,
-     18,
+     20,
      0
     ],
     [
      -5.5,
-     18,
+     17,
      0
     ],
     [
      -5.0,
-     18,
+     19,
      0
     ],
     [
@@ -169,7 +194,7 @@
     ],
     [
      -4.0,
-     18,
+     19,
      0
     ],
     [
@@ -184,12 +209,12 @@
     ],
     [
      -2.5,
-     14,
+     19,
      0
     ],
     [
      -2.0,
-     18,
+     19,
      0
     ],
     [
@@ -199,12 +224,12 @@
     ],
     [
      -1.0,
-     18,
+     19,
      0
     ],
     [
      -0.5,
-     12,
+     14,
      0
     ],
     [
@@ -239,27 +264,27 @@
     ],
     [
      3.0,
-     0,
+     9,
      0
     ],
     [
      3.5,
-     0,
+     20,
      0
     ],
     [
      4.0,
-     0,
+     19,
      0
     ],
     [
      4.5,
-     0,
+     19,
      0
     ],
     [
      5.0,
-     16,
+     19,
      0
     ],
     [
@@ -269,17 +294,17 @@
     ],
     [
      6.0,
-     18,
+     19,
      0
     ],
     [
      6.5,
-     16,
+     20,
      0
     ],
     [
      7.0,
-     18,
+     19,
      0
     ],
     [
@@ -289,7 +314,7 @@
     ],
     [
      8.0,
-     18,
+     19,
      0
     ],
     [
@@ -303,29 +328,29 @@
   },
   {
    "drill": "dropped-table",
-   "started": "2027-01-01T09:55:58+00:00",
+   "started": "2027-01-02T09:20:51+00:00",
    "ok": true,
-   "downtime_s": 3.23,
+   "downtime_s": 2.52,
    "lost_orders": 0,
    "loss_window_s": 0.0,
-   "recovery_s": 3.24,
-   "confirmed_orders": 822,
+   "recovery_s": 2.57,
+   "confirmed_orders": 831,
    "phases": [
     {
      "name": "Notice it: the client gets errors",
-     "seconds": 0.03
+     "seconds": 0.02
     },
     {
      "name": "Find the exact moment in the transaction log",
-     "seconds": 0.13
+     "seconds": 0.15
     },
     {
      "name": "Save the last bit of log and close the database",
-     "seconds": 0.33
+     "seconds": 0.41
     },
     {
      "name": "Restore to just before the mistake",
-     "seconds": 2.75
+     "seconds": 1.99
     }
    ],
    "checks": [
@@ -347,7 +372,7 @@
     {
      "name": "No confirmed order changed its total",
      "ok": true,
-     "detail": "0 of 822 changed"
+     "detail": "0 of 831 changed"
     },
     {
      "name": "No order confirmed after the failure is missing",
@@ -357,28 +382,23 @@
     {
      "name": "Orders flow again within 60 s",
      "ok": true,
-     "detail": "3.2 s"
+     "detail": "2.5 s"
     },
     {
      "name": "No confirmed order is lost",
      "ok": true,
-     "detail": "0 of 822 lost"
+     "detail": "0 of 831 lost"
     }
    ],
    "timeline": [
     [
-     -17.0,
-     4,
-     0
-    ],
-    [
      -16.5,
-     18,
+     19,
      0
     ],
     [
      -16.0,
-     19,
+     18,
      0
     ],
     [
@@ -388,7 +408,7 @@
     ],
     [
      -15.0,
-     19,
+     17,
      0
     ],
     [
@@ -398,7 +418,7 @@
     ],
     [
      -14.0,
-     19,
+     18,
      0
     ],
     [
@@ -408,17 +428,17 @@
     ],
     [
      -13.0,
-     19,
+     16,
      0
     ],
     [
      -12.5,
-     18,
+     19,
      0
     ],
     [
      -12.0,
-     19,
+     18,
      0
     ],
     [
@@ -428,7 +448,7 @@
     ],
     [
      -11.0,
-     17,
+     16,
      0
     ],
     [
@@ -438,17 +458,17 @@
     ],
     [
      -10.0,
-     19,
+     18,
      0
     ],
     [
      -9.5,
-     17,
+     19,
      0
     ],
     [
      -9.0,
-     19,
+     18,
      0
     ],
     [
@@ -458,7 +478,7 @@
     ],
     [
      -8.0,
-     19,
+     18,
      0
     ],
     [
@@ -473,12 +493,12 @@
     ],
     [
      -6.5,
-     17,
+     19,
      0
     ],
     [
      -6.0,
-     19,
+     18,
      0
     ],
     [
@@ -488,17 +508,17 @@
     ],
     [
      -5.0,
-     19,
+     18,
      0
     ],
     [
      -4.5,
-     19,
+     16,
      0
     ],
     [
      -4.0,
-     18,
+     19,
      0
     ],
     [
@@ -508,22 +528,22 @@
     ],
     [
      -3.0,
-     19,
-     0
-    ],
-    [
-     -2.5,
-     19,
-     0
-    ],
-    [
-     -2.0,
      18,
      0
     ],
     [
-     -1.5,
+     -2.5,
+     18,
+     0
+    ],
+    [
+     -2.0,
      19,
+     0
+    ],
+    [
+     -1.5,
+     18,
      0
     ],
     [
@@ -533,7 +553,7 @@
     ],
     [
      -0.5,
-     17,
+     18,
      0
     ],
     [
@@ -563,27 +583,27 @@
     ],
     [
      2.5,
-     0,
+     19,
      0
     ],
     [
      3.0,
-     10,
-     0
-    ],
-    [
-     3.5,
-     19,
-     0
-    ],
-    [
-     4.0,
      18,
      0
     ],
     [
-     4.5,
+     3.5,
+     18,
+     0
+    ],
+    [
+     4.0,
      19,
+     0
+    ],
+    [
+     4.5,
+     18,
      0
     ],
     [
@@ -593,17 +613,17 @@
     ],
     [
      5.5,
-     19,
-     0
-    ],
-    [
-     6.0,
      18,
      0
     ],
     [
-     6.5,
+     6.0,
      19,
+     0
+    ],
+    [
+     6.5,
+     18,
      0
     ],
     [
@@ -618,7 +638,7 @@
     ],
     [
      8.0,
-     19,
+     18,
      0
     ],
     [
@@ -629,39 +649,39 @@
    ],
    "notes": {
     "client_saw": "Invalid object name 'dbo.OrderLines'.",
-    "stopped_before_lsn": "00000037:00004D38:0001",
+    "stopped_before_lsn": "00000037:00004C20:0001",
     "restored_files": 4
    },
    "version": "17.0.5015.4"
   },
   {
    "drill": "corrupt-page",
-   "started": "2027-01-01T09:56:06+00:00",
+   "started": "2027-01-02T09:20:49+00:00",
    "ok": true,
-   "downtime_s": 0.22,
+   "downtime_s": 0.05,
    "lost_orders": 0,
    "loss_window_s": 0.0,
-   "recovery_s": 2.84,
-   "confirmed_orders": 690,
+   "recovery_s": 2.17,
+   "confirmed_orders": 948,
    "phases": [
     {
      "name": "Notice it: a read fails its checksum",
-     "seconds": 1.81
+     "seconds": 1.62
     },
     {
      "name": "Ask the server which pages are damaged",
-     "seconds": 0.08
+     "seconds": 0.06
     },
     {
      "name": "Restore that page while the shop stays open",
-     "seconds": 0.87
+     "seconds": 0.43
     }
    ],
    "checks": [
     {
      "name": "It found the page that was damaged, and only that",
      "ok": true,
-     "detail": "1:3369"
+     "detail": "1:3358"
     },
     {
      "name": "DBCC CHECKDB finds no damage",
@@ -681,7 +701,7 @@
     {
      "name": "No confirmed order changed its total",
      "ok": true,
-     "detail": "0 of 690 changed"
+     "detail": "0 of 948 changed"
     },
     {
      "name": "No order confirmed after the failure is missing",
@@ -691,43 +711,58 @@
     {
      "name": "Orders flow again within 5 s",
      "ok": true,
-     "detail": "0.2 s"
+     "detail": "0.1 s"
     },
     {
      "name": "No confirmed order is lost",
      "ok": true,
-     "detail": "0 of 690 lost"
+     "detail": "0 of 948 lost"
     }
    ],
    "timeline": [
     [
+     -16.5,
+     9,
+     0
+    ],
+    [
+     -16.0,
+     19,
+     0
+    ],
+    [
+     -15.5,
+     19,
+     0
+    ],
+    [
      -15.0,
-     14,
+     19,
      0
     ],
     [
      -14.5,
-     13,
+     19,
      0
     ],
     [
      -14.0,
-     13,
+     19,
      0
     ],
     [
      -13.5,
-     1,
+     19,
      0
     ],
     [
      -13.0,
-     10,
+     19,
      0
     ],
     [
      -12.5,
-     15,
+     19,
      0
     ],
     [
@@ -737,57 +772,57 @@
     ],
     [
      -11.5,
-     16,
+     20,
      0
     ],
     [
      -11.0,
-     11,
+     19,
      0
     ],
     [
      -10.5,
-     17,
+     19,
      0
     ],
     [
      -10.0,
-     14,
+     18,
      0
     ],
     [
      -9.5,
-     14,
+     19,
      0
     ],
     [
      -9.0,
-     10,
+     20,
      0
     ],
     [
      -8.5,
-     10,
+     18,
      0
     ],
     [
      -8.0,
-     15,
+     19,
      0
     ],
     [
      -7.5,
-     14,
+     19,
      0
     ],
     [
      -7.0,
-     8,
+     19,
      0
     ],
     [
      -6.5,
-     16,
+     20,
      0
     ],
     [
@@ -797,7 +832,7 @@
     ],
     [
      -5.5,
-     14,
+     19,
      0
     ],
     [
@@ -807,102 +842,102 @@
     ],
     [
      -4.5,
-     17,
+     18,
      0
     ],
     [
      -4.0,
-     12,
+     20,
      0
     ],
     [
      -3.5,
-     15,
+     18,
      0
     ],
     [
      -3.0,
-     15,
+     19,
      0
     ],
     [
      -2.5,
-     12,
+     18,
      0
     ],
     [
      -2.0,
-     13,
+     19,
      0
     ],
     [
      -1.5,
-     7,
+     19,
      0
     ],
     [
      -1.0,
-     17,
+     18,
      0
     ],
     [
      -0.5,
-     17,
+     19,
      0
     ],
     [
      0.0,
-     14,
+     19,
      0
     ],
     [
      0.5,
-     13,
+     19,
      0
     ],
     [
      1.0,
-     14,
+     18,
      0
     ],
     [
      1.5,
-     15,
+     18,
      0
     ],
     [
      2.0,
-     14,
+     19,
      0
     ],
     [
      2.5,
-     11,
+     18,
      0
     ],
     [
      3.0,
-     18,
+     19,
      0
     ],
     [
      3.5,
-     17,
+     19,
      0
     ],
     [
      4.0,
-     18,
+     19,
      0
     ],
     [
      4.5,
-     18,
+     19,
      0
     ],
     [
      5.0,
-     18,
+     19,
      0
     ],
     [
@@ -912,57 +947,52 @@
     ],
     [
      6.0,
-     17,
+     19,
      0
     ],
     [
      6.5,
-     18,
+     19,
      0
     ],
     [
      7.0,
-     12,
+     19,
      0
     ],
     [
      7.5,
-     17,
+     18,
      0
     ],
     [
      8.0,
-     16,
+     17,
      0
     ],
     [
      8.5,
-     16,
-     0
-    ],
-    [
-     9.0,
-     1,
+     19,
      0
     ]
    ],
    "notes": {
-    "reader_saw": "SQL Server detected a logical consistency-based I/O error: incorrect checksum (expected: 0x24af7bec; actual: 0x072de351). It occurred during a read of page (1:3369) in database ID 5 at offset 0x00000001a52000 in file '/var/opt/mssql/data/Shop.mdf'.  Additional messages in the SQL Server error log or operating system error log may provide more detail. This is a severe error condition that threatens database integrity and must be corrected immediately. Complete a full database consistency check (DBCC CHECKDB). This error can be caused by many factors; for more information, see https://go.microsoft.com/fwlink/?linkid=2252374.",
+    "reader_saw": "SQL Server detected a logical consistency-based I/O error: incorrect checksum (expected: 0xa2c8d021; actual: 0x8b6b2d42). It occurred during a read of page (1:3358) in database ID 5 at offset 0x00000001a3c000 in file '/var/opt/mssql/data/Shop.mdf'.  Additional messages in the SQL Server error log or operating system error log may provide more detail. This is a severe error condition that threatens database integrity and must be corrected immediately. Complete a full database consistency check (DBCC CHECKDB). This error can be caused by many factors; for more information, see https://go.microsoft.com/fwlink/?linkid=2252374.",
     "damaged_pages": [
-     "1:3369"
+     "1:3358"
     ]
    },
    "version": "17.0.5015.4"
   },
   {
    "drill": "lost-server",
-   "started": "2027-01-01T09:56:22+00:00",
+   "started": "2027-01-02T09:20:51+00:00",
    "ok": true,
-   "downtime_s": 2.36,
-   "lost_orders": 102,
-   "loss_window_s": 2.85,
-   "recovery_s": 2.22,
-   "confirmed_orders": 801,
+   "downtime_s": 2.39,
+   "lost_orders": 60,
+   "loss_window_s": 1.77,
+   "recovery_s": 2.23,
+   "confirmed_orders": 740,
    "phases": [
     {
      "name": "Notice it: the client gets errors",
@@ -970,15 +1000,15 @@
     },
     {
      "name": "Work out from the files what to restore",
-     "seconds": 0.1
+     "seconds": 0.23
     },
     {
      "name": "Restore on the standby server",
-     "seconds": 0.69
+     "seconds": 1.61
     },
     {
      "name": "Send the client to the standby",
-     "seconds": 1.41
+     "seconds": 0.34
     }
    ],
    "checks": [
@@ -1000,7 +1030,7 @@
     {
      "name": "No confirmed order changed its total",
      "ok": true,
-     "detail": "0 of 801 changed"
+     "detail": "0 of 740 changed"
     },
     {
      "name": "No order confirmed after the failure is missing",
@@ -1015,23 +1045,13 @@
     {
      "name": "Lost orders reach back at most 8 s",
      "ok": true,
-     "detail": "102 of 801 lost, back 2.8 s"
+     "detail": "60 of 740 lost, back 1.8 s"
     }
    ],
    "timeline": [
     [
-     -15.5,
-     3,
-     0
-    ],
-    [
-     -15.0,
-     19,
-     0
-    ],
-    [
      -14.5,
-     18,
+     5,
      0
     ],
     [
@@ -1041,17 +1061,17 @@
     ],
     [
      -13.5,
-     18,
+     19,
      0
     ],
     [
      -13.0,
-     19,
+     15,
      0
     ],
     [
      -12.5,
-     19,
+     18,
      0
     ],
     [
@@ -1061,12 +1081,12 @@
     ],
     [
      -11.5,
-     17,
+     19,
      0
     ],
     [
      -11.0,
-     18,
+     15,
      0
     ],
     [
@@ -1076,22 +1096,22 @@
     ],
     [
      -10.0,
-     19,
+     18,
      0
     ],
     [
      -9.5,
-     16,
+     19,
      0
     ],
     [
      -9.0,
-     19,
+     17,
      0
     ],
     [
      -8.5,
-     19,
+     13,
      0
     ],
     [
@@ -1111,7 +1131,7 @@
     ],
     [
      -6.5,
-     18,
+     16,
      0
     ],
     [
@@ -1121,7 +1141,7 @@
     ],
     [
      -5.5,
-     19,
+     18,
      0
     ],
     [
@@ -1131,7 +1151,7 @@
     ],
     [
      -4.5,
-     18,
+     16,
      0
     ],
     [
@@ -1141,23 +1161,23 @@
     ],
     [
      -3.5,
-     19,
+     18,
      0
     ],
     [
      -3.0,
      19,
-     14
+     0
     ],
     [
      -2.5,
-     18,
-     18
+     15,
+     0
     ],
     [
      -2.0,
-     19,
-     19
+     15,
+     10
     ],
     [
      -1.5,
@@ -1171,8 +1191,8 @@
     ],
     [
      -0.5,
-     14,
-     14
+     13,
+     13
     ],
     [
      0.0,
@@ -1196,7 +1216,7 @@
     ],
     [
      2.0,
-     11,
+     8,
      0
     ],
     [
@@ -1211,7 +1231,7 @@
     ],
     [
      3.5,
-     16,
+     18,
      0
     ],
     [
@@ -1221,17 +1241,17 @@
     ],
     [
      4.5,
-     18,
+     17,
      0
     ],
     [
      5.0,
-     19,
+     18,
      0
     ],
     [
      5.5,
-     16,
+     19,
      0
     ],
     [
@@ -1241,7 +1261,7 @@
     ],
     [
      6.5,
-     18,
+     16,
      0
     ],
     [
@@ -1251,17 +1271,17 @@
     ],
     [
      7.5,
-     16,
-     0
-    ],
-    [
-     8.0,
      19,
      0
     ],
     [
-     8.5,
+     8.0,
      18,
+     0
+    ],
+    [
+     8.5,
+     17,
      0
     ]
    ],
@@ -1273,11 +1293,11 @@
   },
   {
    "drill": "backup-test",
-   "started": "2027-01-01T09:56:26+00:00",
+   "started": "2027-01-02T09:20:53+00:00",
    "ok": true,
-   "restore_s": 0.79,
+   "restore_s": 1.89,
    "restored_files": 4,
-   "restored_orders": 446,
+   "restored_orders": 443,
    "checks": [
     {
      "name": "DBCC CHECKDB finds no damage",
@@ -1297,7 +1317,7 @@
     {
      "name": "Every order confirmed before the last backup is in it",
      "ok": true,
-     "detail": "0 of 446 missing"
+     "detail": "0 of 443 missing"
     },
     {
      "name": "A backup damaged on purpose is refused",
